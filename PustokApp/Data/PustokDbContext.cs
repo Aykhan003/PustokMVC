@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PustokApp.Models;
 
 namespace PustokApp.Data;
 
@@ -12,4 +13,10 @@ public class PustokDbContext : DbContext
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(PustokDbContext).Assembly);
         base.OnModelCreating(modelBuilder);
     }
+    public DbSet<Slider> Sliders { get; set; }
+    public DbSet<Author> Authors { get; set; }
+    public DbSet<Book> Books { get; set; }
+    public DbSet<BookImage> BookImages { get; set; }
+    public DbSet<Tag> Tags { get; set; }
+    public DbSet<BookTag> BookTags { get; set; }
 }

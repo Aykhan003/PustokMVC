@@ -1,0 +1,157 @@
+@model PustokApp.ViewModels.BookVm
+@{
+    var book = Model.Book;
+    var discountedPrice = book.DiscountPercent > 0
+        ? book.Price - (book.Price * book.DiscountPercent) / 100m
+        : book.Price;
+
+    var galleryImages = new List<string>();
+    if (!string.IsNullOrWhiteSpace(book.MainImageUrl))
+    {
+        galleryImages.Add(book.MainImageUrl);
+    }
+    if (!string.IsNullOrWhiteSpace(book.HoverImageUrl) && book.HoverImageUrl != book.MainImageUrl)
+    {
+        galleryImages.Add(book.HoverImageUrl);
+    }
+    if (book.BookImages is { Count: > 0 })
+    {
+        foreach (var img in book.BookImages)
+        {
+            if (!string.IsNullOrWhiteSpace(img.ImageUrl) && !galleryImages.Contains(img.ImageUrl))
+            {
+                galleryImages.Add(img.ImageUrl);
+            }
+        }
+    }
+}
+
+<section class="breadcrumb-section">
+    <h2 class="sr-only">Site Breadcrumb</h2>
+    <div class="container">
+        <div class="breadcrumb-contents">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li class="breadcrumb-item active">Book Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<main class="inner-page-sec-padding-bottom">
+    <div class="container">
+        <div class="row mb--60">
+            <div class="col-lg-5 mb--30">
+                <div class="product-details-slider sb-slick-slider arrow-type-two" data-slick-setting='{
+                    "slidesToShow": 1,
+                    "arrows": false,
+                    "fade": true,
+                    "draggable": false,
+                    "swipe": false,
+                    "asNavFor": ".product-slider-nav"
+                }'>
+                    @foreach (var imageUrl in galleryImages)
+                    {
+                        <div class="single-slide">
+                            <img src="@imageUrl" alt="@book.Name">
+                        </div>
+                    }
+                </div>
+
+                @if (galleryImages.Count > 1)
+                {
+                    <div class="mt--30 product-slider-nav sb-slick-slider arrow-type-two" data-slick-setting='{
+                        "infinite": true,
+                        "autoplay": true,
+                        "autoplaySpeed": 8000,
+                        "slidesToShow": 4,
+                        "arrows": true,
+                        "prevArrow": {"buttonClass": "slick-prev", "iconClass": "fa fa-chevron-left"},
+                        "nextArrow": {"buttonClass": "slick-next", "iconClass": "fa fa-chevron-right"},
+                        "asNavFor": ".product-details-slider",
+                        "focusOnSelect": true
+                    }'>
+                        @foreach (var imageUrl in galleryImages)
+                        {
+                            <div class="single-slide">
+                                <img src="@imageUrl" alt="@book.Name">
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-7">
+                <div class="product-details-info pl-lg--30">
+                    @if (book.BookTags is { Count: > 0 })
+                    {
+                        <p class="tag-block">
+                            Tags:
+                            @for (var i = 0; i < book.BookTags.Count; i++)
+                            {
+                                var tag = book.BookTags[i].Tag;
+                                <a href="#">@tag.Name</a>@(i < book.BookTags.Count - 1 ? ", " : "")
+                            }
+                        </p>
+                    }
+
+                    <h3 class="product-title">@book.Name</h3>
+
+                    <ul class="list-unstyled">
+                        @if (book.Author is not null)
+                        {
+                            <li>Author: <a href="#" class="list-value font-weight-bold">@book.Author.FullName</a></li>
+                        }
+                        <li>Product Code: <span class="list-value">@book.Code</span></li>
+                        <li>
+                            Availability:
+                            <span class="list-value">@(book.InStock ? "In Stock" : "Out of Stock")</span>
+                        </li>
+                    </ul>
+
+                    <div class="price-block">
+                        @if (book.DiscountPercent > 0)
+                        {
+                            <span class="price-new">£@discountedPrice.ToString("0.00")</span>
+                            <del class="price-old">£@book.Price.ToString("0.00")</del>
+                            <span class="price-discount">@book.DiscountPercent%</span>
+                        }
+                        else
+                        {
+                            <span class="price-new">£@book.Price.ToString("0.00")</span>
+                        }
+                    </div>
+
+                    <article class="product-details-article">
+                        <h4 class="sr-only">Book Summary</h4>
+                        <p>@book.Description</p>
+                    </article>
+
+                    <div class="add-to-cart-row">
+                        <div class="count-input-block">
+                            <span class="widget-label">Qty</span>
+                            <input type="number" class="form-control text-center" value="1" min="1">
+                        </div>
+                        <div class="add-cart-btn">
+                            <a href="@Url.Action("AddToCart", "Cart", new { id = book.Id })" class="btn btn-outlined--primary">
+                                <span class="plus-icon">+</span>Add to Cart
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="compare-wishlist-row">
+                        <a href="@Url.Action("AddToWishlist", "Wishlist", new { id = book.Id })" class="add-link">
+                            <i class="fas fa-heart"></i>Add to Wish List
+                        </a>
+                        <a href="@Url.Action("Compare", "Compare", new { id = book.Id })" class="add-link">
+                            <i class="fas fa-random"></i>Add to Compare
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
