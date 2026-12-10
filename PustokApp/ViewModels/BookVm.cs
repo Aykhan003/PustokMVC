@@ -10,4 +10,6 @@ public class BookVm
     public List<Author> Authors { get; set; } = null!;
     public List<BookImage> BookImages { get; set; } = null!;
     public List<BookTag> BookTags { get; set; } = null!;
+
+    public List<Book> RelatedBooks { get; set; } = null!;
 }

@@ -21,7 +21,7 @@ public class BookController(PustokDbContext context) : Controller
 
         BookVm bookVm = new()
         {
-            Book = book
+            Book = book,
             RelatedBooks = context.Books.Include(x => x.Author)
                 .Include(x => x.BookImages)
                 .Where(b => b.AuthorId == book.AuthorId && b.Id != book.Id).Take(4).ToList()

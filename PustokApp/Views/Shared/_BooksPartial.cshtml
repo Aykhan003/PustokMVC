@@ -26,7 +26,7 @@
                                                     <a href="@Url.Action("Compare", "Compare", new { id = book.Id })" class="single-btn">
                                                         <i class="fas fa-random"></i>
                                                     </a>
-                                                    <a asp-controller="books" asp-action="bookmodal" asp-route-id="@book.Id" data-bs-toggle="modal" data-bs-target="#quickModal"
+                                                    <a asp-controller="Book" asp-action="BookModal" asp-route-id="@book.Id"
                                                        class="single-btn bookModalIcon">
                                                         <i class="fas fa-eye"></i>
                                                     </a>
