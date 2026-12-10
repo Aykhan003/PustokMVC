@@ -22,7 +22,23 @@ public class BookController(PustokDbContext context) : Controller
         BookVm bookVm = new()
         {
             Book = book
+            RelatedBooks = context.Books.Include(x => x.Author)
+                .Include(x => x.BookImages)
+                .Where(b => b.AuthorId == book.AuthorId && b.Id != book.Id).Take(4).ToList()
         };
         return View(bookVm);
+    }
+
+    public IActionResult BookModal(Guid id)
+    {
+        var book = context.Books
+            .Include(x => x.Author)
+            .Include(x => x.BookImages)
+            .Include(x => x.BookTags)
+            .ThenInclude(x => x.Tag)
+            .FirstOrDefault(x => x.Id == id);
+        if (book is null)
+            return NotFound();
+        return PartialView("_BookModalPartial", book);
     }
 }
