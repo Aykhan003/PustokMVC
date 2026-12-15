@@ -81,10 +81,20 @@
                                             </a>
 
                                             <button type="button"
-                                                    class="btn btn-sm btn-info text-white btn-author-detail"
+                                                    class="btn-author-detail"
                                                     data-url="@Url.Action("Detail", "Author", new { area = "Manage", id = author.Id })">
-                                                <i class="mdi mdi-eye"></i> Detail
+                                                <i class="mdi mdi-eye-outline"></i>
+                                                <span>Detail</span>
                                             </button>
+
+                                            <!-- Modal Konteyneri -->
+                                            <div class="modal fade author-modal" id="authorDetailModal" tabindex="-1" aria-hidden="true">
+                                                <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                                                    <div class="modal-content author-modal-content" id="authorModalContent">
+                                                        <!-- _DetailModalPartial.cshtml bura yüklənəcək -->
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </td>
                                     </tr>
                                     count++;
@@ -115,4 +125,59 @@
         </div>
     </div>
 </div>
+
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modalEl = document.getElementById("authorDetailModal");
+            const contentEl = document.getElementById("authorModalContent");
+
+            if (!modalEl || !contentEl || typeof bootstrap === "undefined") return;
+
+            const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+
+            document.addEventListener("click", async (event) => {
+                const triggerBtn = event.target.closest(".btn-author-detail");
+                if (!triggerBtn) return;
+
+                const url = triggerBtn.dataset.url;
+                if (!url) return;
+
+                contentEl.innerHTML = `
+                            <div class="modal-body author-modal-state">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                                <span>Məlumat yüklənir...</span>
+                            </div>`;
+
+                modal.show();
+
+                try {
+                    const response = await fetch(url, {
+                        headers: { "X-Requested-With": "XMLHttpRequest" }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    contentEl.innerHTML = await response.text();
+                } catch (error) {
+                    contentEl.innerHTML = `
+                                <div class="modal-header author-modal-header">
+                                    <h5 class="modal-title author-modal-title text-danger">Xəta</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body author-modal-state is-error">
+                                    <span>Məlumat yüklənərkən xəta baş verdi.</span>
+                                </div>`;
+                }
+            });
+
+            modalEl.addEventListener("hidden.bs.modal", () => {
+                contentEl.innerHTML = "";
+            });
+        });
+    </script>
+}
 

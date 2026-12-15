@@ -1,0 +1,50 @@
+﻿@using PustokApp.Models
+@model Slider
+
+<div class="modal-header">
+    <h5 class="modal-title">
+        <i class="mdi mdi-image-filter-frames text-primary me-1"></i>
+        @(Model.Title ?? "-")
+    </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+    @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+    {
+        <div class="text-center mb-3">
+            <img src="~/uploads/sliders/@Model.ImageUrl"
+                 alt="@Model.Title"
+                 class="img-fluid rounded border"
+                 style="max-height: 240px; object-fit: cover;" />
+        </div>
+    }
+
+    <dl class="row mb-0">
+        <dt class="col-sm-4 text-muted">Title</dt>
+        <dd class="col-sm-8 fw-semibold">@(Model.Title ?? "-")</dd>
+
+        <dt class="col-sm-4 text-muted">Order</dt>
+        <dd class="col-sm-8">@Model.Order</dd>
+
+        <dt class="col-sm-4 text-muted">Description</dt>
+        <dd class="col-sm-8">@(Model.Description ?? "-")</dd>
+
+        <dt class="col-sm-4 text-muted">Button Text</dt>
+        <dd class="col-sm-8">@(Model.ButtonText ?? "-")</dd>
+
+        <dt class="col-sm-4 text-muted">Button URL</dt>
+        <dd class="col-sm-8">@(Model.ButtonUrl ?? "-")</dd>
+    </dl>
+</div>
+
+<div class="modal-footer">
+    <a asp-area="Manage"
+       asp-controller="Slider"
+       asp-action="Update"
+       asp-route-id="@Model.Id"
+       class="btn btn-warning btn-sm">
+        <i class="mdi mdi-pencil me-1"></i>Update
+    </a>
+    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Close</button>
+</div>

@@ -1,0 +1,195 @@
+﻿@using PustokApp.Models
+@model List<Slider>
+
+@{
+    ViewData["Title"] = "Sliders";
+}
+
+<!-- Page Header -->
+<div class="row">
+    <div class="col-md-12 grid-margin">
+        <div class="d-flex justify-content-between flex-wrap">
+
+            <div class="d-flex align-items-end flex-wrap">
+                <div class="me-md-3 me-xl-5">
+                    <h2>Sliders</h2>
+                    <p class="mb-md-0">Manage homepage sliders.</p>
+                </div>
+
+                <div class="d-flex">
+                    <i class="mdi mdi-home text-muted"></i>
+                    <p class="text-muted mb-0">&nbsp;/&nbsp;Manage&nbsp;/&nbsp;</p>
+                    <p class="text-primary mb-0">Sliders</p>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-end flex-wrap mt-2 mt-xl-0">
+                <a asp-area="Manage"
+                   asp-controller="Slider"
+                   asp-action="Create"
+                   class="btn btn-primary mt-2 mt-xl-0">
+                    <i class="mdi mdi-plus me-1"></i>New Slider
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMsg)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="mdi mdi-check-circle-outline me-1"></i>@successMsg
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Sliders Table -->
+<div class="row">
+    <div class="col-md-12 stretch-card">
+        <div class="card">
+            <div class="card-body">
+
+                <p class="card-title">Sliders List</p>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Button</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var slider in Model)
+                                {
+                                    <tr>
+                                        <td>@slider.Order</td>
+                                        <td>
+                                            <img src="~/uploads/sliders/@slider.ImageUrl"
+                                                 alt="@slider.Title"
+                                                 style="width: 110px; height: 60px; object-fit: cover; border-radius: 6px;" />
+                                        </td>
+                                        <td>@slider.Title</td>
+                                        <td>@slider.Description</td>
+                                        <td>@slider.ButtonText</td>
+                                        <td class="text-end">
+                                            <a asp-area="Manage"
+                                               asp-controller="Slider"
+                                               asp-action="Update"
+                                               asp-route-id="@slider.Id"
+                                               class="btn btn-sm btn-warning">
+                                                <i class="mdi mdi-pencil"></i> Update
+                                            </a>
+
+                                            <form asp-area="Manage"
+                                                  asp-controller="Slider"
+                                                  asp-action="Delete"
+                                                  asp-route-id="@slider.Id"
+                                                  method="post"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to delete this slider?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    <i class="mdi mdi-delete"></i> Delete
+                                                </button>
+                                            </form>
+
+                                            <button type="button"
+                                                    class="btn btn-sm btn-info text-white btn-slider-detail"
+                                                    data-url="@Url.Action("Detail", "Slider", new { area = "Manage", id = slider.Id })">
+                                                <i class="mdi mdi-eye"></i> Detail
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        No sliders found.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slider Detail Modal -->
+<div class="modal fade" id="sliderDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" id="sliderDetailModalContent">
+            <!-- _DetailModalPartial.cshtml buraya yüklənəcək -->
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            document.addEventListener("click", async function (e) {
+                var target = e.target instanceof Element ? e.target : null;
+                var btn = target ? target.closest(".btn-slider-detail") : null;
+                if (!btn) return;
+
+                var url = btn.getAttribute("data-url");
+                var modalContent = document.getElementById("sliderDetailModalContent");
+                var modalEl = document.getElementById("sliderDetailModal");
+
+                if (!url || !modalContent || !modalEl) return;
+
+                modalContent.innerHTML =
+                    '<div class="modal-body text-center py-5">' +
+                    '<div class="spinner-border text-primary" role="status"></div>' +
+                    '</div>';
+
+                modalEl.addEventListener("hide.bs.modal", function () {
+                    if (document.activeElement instanceof HTMLElement) {
+                        document.activeElement.blur();
+                    }
+                }, { once: true });
+
+                var win = /** @type { any } */ (window);
+                if (win.bootstrap && win.bootstrap.Modal) {
+                    var modal = win.bootstrap.Modal.getOrCreateInstance(modalEl);
+                    modal.show();
+                } else if (win.jQuery && typeof win.jQuery(modalEl).modal === "function") {
+                    win.jQuery(modalEl).modal("show");
+                }
+
+                try {
+                    var response = await fetch(url, {
+                        headers: { "X-Requested-With": "XMLHttpRequest" }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+
+                    modalContent.innerHTML = await response.text();
+                } catch (err) {
+                    modalContent.innerHTML =
+                        '<div class="modal-header">' +
+                        '<h5 class="modal-title text-danger">Error</h5>' +
+                        '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+                        '</div>' +
+                        '<div class="modal-body text-danger text-center py-4">' +
+                        'Error loading slider details.' +
+                        '</div>';
+                }
+            });
+        })();
+    </script>
+}
