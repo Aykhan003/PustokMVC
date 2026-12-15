@@ -1,0 +1,86 @@
+﻿@using PustokApp.Areas.Manage.Dtos.AuthorDtos
+@model AuthorUpdateDto
+
+@{
+    ViewData["Title"] = "Update Author";
+}
+
+<!-- Page Header -->
+<div class="row">
+    <div class="col-md-12 grid-margin">
+        <div class="d-flex justify-content-between flex-wrap">
+
+            <div class="d-flex align-items-end flex-wrap">
+                <div class="me-md-3 me-xl-5">
+                    <h2>Update Author</h2>
+                    <p class="mb-md-0">Edit existing book author details.</p>
+                </div>
+
+                <div class="d-flex">
+                    <i class="mdi mdi-home text-muted"></i>
+                    <p class="text-muted mb-0">&nbsp;/&nbsp;Manage&nbsp;/&nbsp;Authors&nbsp;/&nbsp;</p>
+                    <p class="text-primary mb-0">Update</p>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-end flex-wrap mt-2 mt-xl-0">
+                <a asp-area="Manage"
+                   asp-controller="Author"
+                   asp-action="Index"
+                   class="btn btn-light bg-white border mt-2 mt-xl-0">
+                    <i class="mdi mdi-arrow-left me-1"></i>Back to List
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Update Author Form -->
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+
+                <p class="card-title">Author Information</p>
+
+                <form asp-area="Manage"
+                      asp-controller="Author"
+                      asp-action="Update"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="forms-sample">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="FullName" class="form-label">Full Name</label>
+                        <input asp-for="FullName"
+                               class="form-control"
+                               placeholder="Enter author full name" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="mdi mdi-content-save me-1"></i>Save Changes
+                        </button>
+                        <a asp-area="Manage"
+                           asp-controller="Author"
+                           asp-action="Index"
+                           class="btn btn-light">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

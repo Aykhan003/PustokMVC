@@ -1,0 +1,97 @@
+﻿@using PustokApp.Models
+@model Author
+
+@{
+    ViewData["Title"] = "Delete Author";
+    int booksCount = Model.Books?.Count ?? 0;
+}
+
+<!-- Page Header -->
+<div class="row">
+    <div class="col-md-12 grid-margin">
+        <div class="d-flex justify-content-between flex-wrap">
+
+            <div class="d-flex align-items-end flex-wrap">
+                <div class="me-md-3 me-xl-5">
+                    <h2>Delete Author</h2>
+                    <p class="mb-md-0">Confirm permanent removal of the author.</p>
+                </div>
+
+                <div class="d-flex">
+                    <i class="mdi mdi-home text-muted"></i>
+                    <p class="text-muted mb-0">&nbsp;/&nbsp;Manage&nbsp;/&nbsp;Authors&nbsp;/&nbsp;</p>
+                    <p class="text-primary mb-0">Delete</p>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-end flex-wrap mt-2 mt-xl-0">
+                <a asp-area="Manage"
+                   asp-controller="Author"
+                   asp-action="Index"
+                   class="btn btn-light bg-white border mt-2 mt-xl-0">
+                    <i class="mdi mdi-arrow-left me-1"></i>Back to List
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Card -->
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+
+                <p class="card-title text-danger">Delete Confirmation</p>
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                @if (booksCount > 0)
+                {
+                    <div class="alert alert-warning" role="alert">
+                        <i class="mdi mdi-alert me-1"></i>
+                        This author has <strong>@booksCount</strong> associated book(s). Remove or reassign those books before deleting the author.
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-4">
+                        Are you sure you want to delete this author? This action cannot be undone.
+                    </p>
+                }
+
+                <dl class="row mb-4">
+                    <dt class="col-sm-4">Full Name</dt>
+                    <dd class="col-sm-8">@Model.FullName</dd>
+
+                    <dt class="col-sm-4">Books Count</dt>
+                    <dd class="col-sm-8">@booksCount</dd>
+                </dl>
+
+                <form asp-area="Manage"
+                      asp-controller="Author"
+                      asp-action="Delete"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="d-flex gap-2">
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-danger"
+                        @(booksCount > 0 ? "disabled" : null)>
+                        <i class="mdi mdi-delete me-1"></i>Delete
+                    </button>
+
+                    <a asp-area="Manage"
+                       asp-controller="Author"
+                       asp-action="Index"
+                       class="btn btn-light">
+                        Cancel
+                    </a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
