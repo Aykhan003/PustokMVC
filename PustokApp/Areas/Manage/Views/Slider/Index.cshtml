@@ -161,13 +161,14 @@
                     }
                 }, { once: true });
 
-                var win = /** @type { any } */ (window);
+                var win = window;
                 if (win.bootstrap && win.bootstrap.Modal) {
                     var modal = win.bootstrap.Modal.getOrCreateInstance(modalEl);
                     modal.show();
-                } else if (win.jQuery && typeof win.jQuery(modalEl).modal === "function") {
-                    win.jQuery(modalEl).modal("show");
+                } else if (typeof window.jQuery === "function" && typeof window.jQuery(modalEl).modal === "function") {
+                    window.jQuery(modalEl).modal("show");
                 }
+
 
                 try {
                     var response = await fetch(url, {
