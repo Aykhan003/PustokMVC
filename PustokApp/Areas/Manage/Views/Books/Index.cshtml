@@ -114,6 +114,12 @@
                                             }
                                         </td>
                                         <td class="text-end">
+                                            <button type="button"
+                                                    class="btn btn-sm btn-info text-white js-book-detail"
+                                                    data-url="@Url.Action("Detail", "Books", new { area = "Manage", id = book.Id })">
+                                                <i class="mdi mdi-eye"></i> Detail
+                                            </button>
+
                                             <a asp-area="Manage"
                                                asp-controller="Books"
                                                asp-action="Update"
@@ -155,3 +161,59 @@
         </div>
     </div>
 </div>
+
+<!-- Book Detail Modal -->
+<div class="modal fade" id="bookDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" id="bookDetailModalContent">
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            document.addEventListener("click", async function (e) {
+                var btn = e.target.closest(".js-book-detail");
+                if (!btn) return;
+
+                var url = btn.getAttribute("data-url");
+                var modalContent = document.getElementById("bookDetailModalContent");
+                var modalEl = document.getElementById("bookDetailModal");
+
+                if (!url || !modalContent || !modalEl) return;
+
+                modalContent.innerHTML =
+                    '<div class="modal-body text-center py-5">' +
+                    '<div class="spinner-border text-primary" role="status"></div>' +
+                    '</div>';
+
+                var win = window;
+                if (win.bootstrap && win.bootstrap.Modal) {
+                    win.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                } else if (typeof window.jQuery === "function" && typeof window.jQuery(modalEl).modal === "function") {
+                    window.jQuery(modalEl).modal("show");
+                }
+
+                try {
+                    var response = await fetch(url, {
+                        headers: { "X-Requested-With": "XMLHttpRequest" }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+
+                    modalContent.innerHTML = await response.text();
+                } catch (err) {
+                    modalContent.innerHTML =
+                        '<div class="modal-header">' +
+                        '<h5 class="modal-title text-danger">Error</h5>' +
+                        '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+                        '</div>' +
+                        '<div class="modal-body">Failed to load book details.</div>';
+                }
+            });
+        })();
+    </script>
+}

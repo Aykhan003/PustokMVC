@@ -1,0 +1,120 @@
+@using PustokApp.Models
+@model Book
+
+<div class="modal-header">
+    <h5 class="modal-title">
+        <i class="mdi mdi-book-open-page-variant text-primary me-1"></i>
+        @Model.Name
+    </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<div class="modal-body">
+    <div class="row mb-3">
+        <div class="col-6 text-center">
+            <p class="text-muted small mb-1">Main Image</p>
+            <img src="@Model.MainImageUrl"
+                 alt="@Model.Name"
+                 class="img-fluid rounded border"
+                 style="max-height: 200px; object-fit: cover;" />
+        </div>
+        <div class="col-6 text-center">
+            <p class="text-muted small mb-1">Hover Image</p>
+            <img src="@Model.HoverImageUrl"
+                 alt="@Model.Name"
+                 class="img-fluid rounded border"
+                 style="max-height: 200px; object-fit: cover;" />
+        </div>
+    </div>
+
+    <dl class="row mb-0">
+        <dt class="col-sm-4 text-muted">Name</dt>
+        <dd class="col-sm-8 fw-semibold">@Model.Name</dd>
+
+        <dt class="col-sm-4 text-muted">Author</dt>
+        <dd class="col-sm-8">@(Model.Author?.FullName ?? "-")</dd>
+
+        <dt class="col-sm-4 text-muted">Code</dt>
+        <dd class="col-sm-8">@Model.Code</dd>
+
+        <dt class="col-sm-4 text-muted">Price</dt>
+        <dd class="col-sm-8">
+            @if (Model.DiscountPercent > 0)
+            {
+                var discounted = Model.Price - (Model.Price * Model.DiscountPercent / 100m);
+                <span class="fw-semibold">£@discounted.ToString("0.00")</span>
+                <small class="text-muted text-decoration-line-through ms-1">£@Model.Price.ToString("0.00")</small>
+                <span class="badge bg-danger ms-1">-@Model.DiscountPercent%</span>
+            }
+            else
+            {
+                <span>£@Model.Price.ToString("0.00")</span>
+            }
+        </dd>
+
+        <dt class="col-sm-4 text-muted">Status</dt>
+        <dd class="col-sm-8">
+            @if (Model.InStock)
+            {
+                <span class="badge bg-success">In Stock</span>
+            }
+            else
+            {
+                <span class="badge bg-secondary">Out of Stock</span>
+            }
+            @if (Model.IsFeatured)
+            {
+                <span class="badge bg-primary">Featured</span>
+            }
+            @if (Model.IsNew)
+            {
+                <span class="badge bg-info text-dark">New</span>
+            }
+        </dd>
+
+        <dt class="col-sm-4 text-muted">Tags</dt>
+        <dd class="col-sm-8">
+            @if (Model.BookTags is { Count: > 0 })
+            {
+                foreach (var bt in Model.BookTags)
+                {
+                    <span class="badge bg-light text-dark border me-1">@bt.Tag.Name</span>
+                }
+            }
+            else
+            {
+                <span>-</span>
+            }
+        </dd>
+
+        <dt class="col-sm-4 text-muted">Description</dt>
+        <dd class="col-sm-8">@Model.Description</dd>
+    </dl>
+
+    @if (Model.BookImages is { Count: > 0 })
+    {
+        <hr />
+        <p class="text-muted small mb-2">Gallery Images</p>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (var img in Model.BookImages)
+            {
+                <img src="@img.ImageUrl"
+                     alt="@Model.Name"
+                     class="rounded border"
+                     style="width: 70px; height: 90px; object-fit: cover;" />
+            }
+        </div>
+    }
+</div>
+
+<div class="modal-footer">
+    <a asp-area="Manage"
+       asp-controller="Books"
+       asp-action="Update"
+       asp-route-id="@Model.Id"
+       class="btn btn-warning btn-sm">
+        <i class="mdi mdi-pencil me-1"></i>Update
+    </a>
+    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Close</button>
+</div>
+
