@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PustokApp.Areas.Manage.Dtos;
 using PustokApp.Models;
 
 namespace PustokApp.Areas.Manage.Controllers
@@ -9,16 +10,65 @@ namespace PustokApp.Areas.Manage.Controllers
     {
         private readonly RoleManager<IdentityRole> _roleManager;
         private readonly UserManager<AppUser> _userManager;
+        private readonly SignInManager<AppUser> _signInManager;
 
-        public AccountController(RoleManager<IdentityRole> roleManager, UserManager<AppUser> userManager)
+        public AccountController(
+            RoleManager<IdentityRole> roleManager,
+            UserManager<AppUser> userManager,
+            SignInManager<AppUser> signInManager)
         {
             _roleManager = roleManager;
             _userManager = userManager;
+            _signInManager = signInManager;
         }
 
         public IActionResult Login()
         {
             return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(AdminLoginDto loginDto, string? returnUrl = null)
+        {
+            if (!ModelState.IsValid)
+                return View(loginDto);
+
+            var user = await _userManager.FindByNameAsync(loginDto.UsernameOrEmail)
+                       ?? await _userManager.FindByEmailAsync(loginDto.UsernameOrEmail);
+
+            if (user == null || !await _userManager.IsInRoleAsync(user, "Admin"))
+            {
+                ModelState.AddModelError(string.Empty, "Invalid username/email or password.");
+                return View(loginDto);
+            }
+
+            var result = await _signInManager.PasswordSignInAsync(
+                user,
+                loginDto.Password,
+                loginDto.RememberMe,
+                lockoutOnFailure: false);
+            if (result.IsLockedOut)
+            {
+                ModelState.AddModelError(string.Empty, "Your account is locked. Please try again later.");
+                return View(loginDto);
+            }
+            if (!result.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, "Invalid username/email or password.");
+                return View(loginDto);
+            }
+
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                return Redirect(returnUrl);
+
+            return RedirectToAction("Index", "Admin", new { area = "Manage" });
+        }
+
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+            return RedirectToAction("Login", "Account", new { area = "Manage" });
         }
 
         public async Task<IActionResult> CreateRoles()
