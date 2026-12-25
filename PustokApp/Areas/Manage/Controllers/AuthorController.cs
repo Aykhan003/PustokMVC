@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PustokApp.Areas.Manage.Dtos.AuthorDtos;
 using PustokApp.Data;
@@ -7,6 +8,7 @@ using PustokApp.Models;
 namespace PustokApp.Areas.Manage.Controllers;
 
     [Area("Manage")]
+    [Authorize(Roles = "Admin")]
 public class AuthorController(PustokDbContext context) : Controller
 {
     public IActionResult Index()

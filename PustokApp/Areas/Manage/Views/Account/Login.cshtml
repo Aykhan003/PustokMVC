@@ -171,6 +171,7 @@
                       asp-area="Manage"
                       asp-controller="Account"
                       asp-action="Login"
+                      asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]"
                       method="post"
                       novalidate>
                     @Html.AntiForgeryToken()

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PustokApp.Areas.Manage.Dtos;
 using PustokApp.Models;
@@ -69,6 +70,23 @@ namespace PustokApp.Areas.Manage.Controllers
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction("Login", "Account", new { area = "Manage" });
+        }
+
+        [Authorize]
+        public async Task<IActionResult> Profile()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+                return Unauthorized();
+
+            var profileDto = new AdminProfileDto
+            {
+                FullName = user.FullName,
+                UserName = user.UserName ?? string.Empty,
+                Email = user.Email ?? string.Empty
+            };
+
+            return View(profileDto);
         }
 
         public async Task<IActionResult> CreateRoles()

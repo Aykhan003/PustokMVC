@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PustokApp.Areas.Manage.Dtos;
 using PustokApp.Data;
@@ -7,6 +8,7 @@ using PustokApp.Models;
 namespace PustokApp.Areas.Manage.Controllers
 {
     [Area("Manage")]
+    [Authorize(Roles = "Admin")]
     public class SliderController(PustokDbContext context, IWebHostEnvironment environment) : Controller
     {
         private readonly string[] _allowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
