@@ -1,0 +1,36 @@
+﻿@using PustokApp.ViewModels
+@model UserLoginVm
+
+<div class="auth-body">
+    <div class="auth-heading">
+        <h1>Sign in</h1>
+        <p>Use your username or email to access your account.</p>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <form class="auth-form" asp-action="Login" asp-controller="Account" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="UserNameorEmail" class="form-label"></label>
+            <input class="form-control" asp-for="UserNameorEmail" autocomplete="username" placeholder="you@company.com" />
+            <span asp-validation-for="UserNameorEmail" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input class="form-control" asp-for="Password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+            <span asp-validation-for="Password" class="text-danger small"></span>
+        </div>
+
+        <div class="form-check mb-4">
+            <input class="form-check-input" asp-for="RememberMe" type="checkbox" id="login-remember" />
+            <label asp-for="RememberMe" class="form-check-label small" for="login-remember">Keep me signed in for 30 days</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Sign in</button>
+    </form>
+
+    <p class="auth-footnote mt-3">New here? <a asp-controller="Account" asp-action="Register">Create an account</a></p>
+</div>

@@ -1,0 +1,52 @@
+﻿@using PustokApp.ViewModels
+@model UserRegisterVm
+
+<div class="auth-body">
+    <div class="auth-heading">
+        <h1>Create your account</h1>
+        <p>Free while the workspace is in trial. No card needed.</p>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <form class="auth-form" asp-controller="Account" asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input class="form-control" asp-for="FullName" placeholder="Ada Lovelace" />
+            <span asp-validation-for="FullName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="UserName" class="form-label"></label>
+            <input class="form-control" asp-for="UserName" placeholder="ada.lovelace" />
+            <span asp-validation-for="UserName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input class="form-control" asp-for="Email" placeholder="you@company.com" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input class="form-control" asp-for="Password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+            <span asp-validation-for="Password" class="text-danger small"></span>
+            <div class="form-text">
+                Mix upper and lower case, a number and a symbol.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <input class="form-control" asp-for="ConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirm your password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Create account</button>
+    </form>
+
+    <p class="auth-footnote mt-3">Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a></p>
+</div>

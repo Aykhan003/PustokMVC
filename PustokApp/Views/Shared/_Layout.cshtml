@@ -283,8 +283,16 @@
                             <div class="main-navigation flex-lg-right">
                                 <div class="cart-widget">
                                     <div class="login-block">
-                                        <a href="login-register.html" class="font-weight-bold">Login</a> <br>
-                                        <span>or</span><a href="login-register.html">Register</a>
+                                        @if (User.Identity?.IsAuthenticated == true)
+                                        {
+                                            <a asp-controller="Account" asp-action="Profile" class="font-weight-bold">Profile</a> <br>
+                                            <a asp-controller="Account" asp-action="Logout" class="font-weight-bold">Logout</a>
+                                        }
+                                        else
+                                        {
+                                            <a asp-controller="Account" asp-action="Login" class="font-weight-bold">Login</a>
+                                            <span>or</span><a asp-controller="Account" asp-action="Register" class="font-weight-bold">Register</a>
+                                        }
                                     </div>
                                     <div class="cart-block">
                                         <div class="cart-total">
