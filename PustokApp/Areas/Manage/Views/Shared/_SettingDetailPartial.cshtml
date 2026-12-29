@@ -1,0 +1,22 @@
+@using PustokApp.Areas.Manage.Dtos.SettingDtos
+@model SettingListDto
+
+<div class="modal-header">
+    <h5 class="modal-title">Setting Detail</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+    <div class="form-group mb-3">
+        <label asp-for="Key"></label>
+        <input asp-for="Key" class="form-control" readonly />
+    </div>
+    <div class="form-group mb-0">
+        <label asp-for="Value"></label>
+        <input asp-for="Value" class="form-control" readonly />
+    </div>
+</div>
+<div class="modal-footer">
+    <a asp-area="Manage" asp-controller="Setting" asp-action="Update" asp-route-key="@Model.Key" class="btn btn-warning">Edit</a>
+    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+</div>
+

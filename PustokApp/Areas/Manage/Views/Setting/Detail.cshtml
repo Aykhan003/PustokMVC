@@ -1,0 +1,26 @@
+@using PustokApp.Models
+@model Setting
+
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Setting Detail</h4>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Key"></label>
+                    <input asp-for="Key" class="form-control" readonly />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Value"></label>
+                    <input asp-for="Value" class="form-control" readonly />
+                </div>
+
+                <a asp-area="Manage" asp-controller="Setting" asp-action="Update" asp-route-key="@Model.Key" class="btn btn-warning me-2">Edit</a>
+                <a asp-area="Manage" asp-controller="Setting" asp-action="Index" class="btn btn-light">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+
