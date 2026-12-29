@@ -1,11 +1,6 @@
 ﻿@inject PustokApp.Data.PustokDbContext _context
 @{
     var settings = _context.Settings.ToDictionary(s => s.Key, s => s.Value);
-    var logo = settings.GetValueOrDefault("Logo", "logo.png");
-    var supportPhone = settings.GetValueOrDefault("SupportPhone", "+01-202-555-0181");
-    var address = settings.GetValueOrDefault("Address", "Example Street 98, HH2 BacHa, New York, USA");
-    var phone = settings.GetValueOrDefault("Phone", "+18088 234 5678");
-    var email = settings.GetValueOrDefault("Email", "suport@hastech.com");
 }
 <!DOCTYPE html>
 <html lang="zxx">
@@ -31,7 +26,7 @@
                     <div class="row align-items-center">
                         <div class="col-lg-3 ">
                             <a href="index.html" class="site-brand">
-                                <img src="~/assets/image/@logo" alt="">
+                                <img src="~/assets/image/@settings.GetValueOrDefault("Logo", "logo.png")" alt="">
                             </a>
                         </div>
                         <div class="col-lg-3">
@@ -41,7 +36,7 @@
                                 </div>
                                 <div class="text">
                                     <p>Free Support 24/7</p>
-                                    <p class="font-weight-bold number">@supportPhone</p>
+                                    <p class="font-weight-bold number">@settings.GetValueOrDefault("SupportPhone", "+01-202-555-0181")</p>
                                 </div>
                             </div>
                         </div>
@@ -354,7 +349,7 @@
                     <div class="row align-items-sm-end align-items-center">
                         <div class="col-md-4 col-7">
                             <a href="index.html" class="site-brand">
-                                <img src="~/assets/image/@logo" alt="">
+                                <img src="~/assets/image/@settings.GetValueOrDefault("Logo", "logo.png")" alt="">
                             </a>
                         </div>
                         <div class="col-md-5 order-3 order-md-2">
@@ -657,7 +652,7 @@
                 <div class="row align-items-center">
                     <div class="col-lg-4">
                         <a href="index.html" class="site-brand">
-                            <img src="~/assets/image/@logo" alt="">
+                            <img src="~/assets/image/@settings.GetValueOrDefault("Logo", "logo.png")" alt="">
                         </a>
                     </div>
                     <div class="col-lg-8">
@@ -847,9 +842,9 @@
                             <img src="~/assets/image/logo--footer.png" alt="">
                         </div>
                         <div class="footer-contact">
-                            <p><span class="label">Address:</span><span class="text">@address</span></p>
-                            <p><span class="label">Phone:</span><span class="text">@phone</span></p>
-                            <p><span class="label">Email:</span><span class="text">@email</span></p>
+                            <p><span class="label">Address:</span><span class="text">@settings.GetValueOrDefault("Address", "Example Street 98, HH2 BacHa, New York, USA")</span></p>
+                            <p><span class="label">Phone:</span><span class="text">@settings.GetValueOrDefault("Phone", "+18088 234 5678")</span></p>
+                            <p><span class="label">Email:</span><span class="text">@settings.GetValueOrDefault("Email", "suport@hastech.com")</span></p>
                         </div>
                     </div>
                 </div>
